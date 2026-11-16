@@ -1,0 +1,10 @@
+authors:
+- handle: '@BCSecurity'
+  link: https://bc-security.org
+  name: BC Security
+description: PowerShell situational awareness modules
+module_source_dir: module_source
+modules_dir: modules
+name: powershell-situational-awareness
+plugin_api: 1
+version: 1.0.0
