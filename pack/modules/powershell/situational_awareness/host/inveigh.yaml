@@ -16,7 +16,7 @@ techniques: [T1040, T1119, T1187, T1557.001, T1557.003]
 background: true
 output_extension:
 needs_admin: false
-opsec_safe: true
+opsec_safe: false
 language: powershell
 min_language_version: '2'
 comments:
