@@ -36,7 +36,7 @@ techniques: [T1021.002, T1110.003]
 background: true
 output_extension:
 needs_admin: false
-opsec_safe: true
+opsec_safe: false
 language: powershell
 min_language_version: '2'
 comments:

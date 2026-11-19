@@ -5,6 +5,12 @@ All notable changes to `empire-pack-powershell-situational-awareness` are docume
 [semver](https://semver.org): patch for a module fix, minor for a new module or
 option, major for a removed or renamed module or a removed option.
 
+## [1.0.1]
+
+### Fixed
+
+- `inveigh` and `smbscanner` are now marked `opsec_safe: false`: inveigh poisons LLMNR, mDNS and NBNS, and smbscanner sprays credentials over the network.
+
 ## [1.0.0]
 
 ### Added
