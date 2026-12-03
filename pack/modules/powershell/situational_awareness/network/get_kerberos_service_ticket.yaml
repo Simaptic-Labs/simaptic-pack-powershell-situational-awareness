@@ -33,10 +33,6 @@ min_language_version: '2'
 comments:
   - https://github.com/OneLogicalMyth/Empire
 options:
-  - name: Agent
-    description: Agent to use for the event log search
-    required: true
-    value: ''
   - name: UserName
     description: UserName to find, must be in the format of username@domain.local
     required: false

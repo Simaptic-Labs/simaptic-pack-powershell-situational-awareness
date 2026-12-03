@@ -37,10 +37,6 @@ min_language_version: '2'
 comments:
   - http://www.rvrsh3ll.net
 options:
-  - name: Agent
-    description: Agent to run module on.
-    required: true
-    value: ''
   - name: Rhosts
     description: Specify the CIDR range or host to scan.
     required: true

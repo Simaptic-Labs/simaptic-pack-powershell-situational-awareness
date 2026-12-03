@@ -36,10 +36,6 @@ comments:
   - 'Github:'
   - https://github.com/mvelazc0/Invoke-SMBLogin
 options:
-  - name: Agent
-    description: Agent to grab a screenshot from.
-    required: true
-    value: ''
   - name: CredID
     description: CredID from the store to use.
     required: false

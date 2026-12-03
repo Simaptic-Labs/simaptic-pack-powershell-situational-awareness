@@ -38,10 +38,6 @@ min_language_version: '2'
 comments:
   - https://github.com/adaptivethreat/KeeThief
 options:
-  - name: Agent
-    description: Agent to run the module on.
-    required: true
-    value: ''
   - name: OutputFunction
     description: PowerShell's output function to use ("Out-String", "ConvertTo-Json",
       "ConvertTo-Csv", "ConvertTo-Html", "ConvertTo-Xml").

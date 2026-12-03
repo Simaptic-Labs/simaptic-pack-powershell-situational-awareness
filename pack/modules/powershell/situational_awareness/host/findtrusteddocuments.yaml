@@ -23,10 +23,6 @@ comments:
   - Original .ps1 file
   - https://github.com/jamcut/one-offs/blob/master/Find-TrustedDocuments.ps1
 options:
-  - name: Agent
-    description: Agent to enumerate trusted documents from.
-    required: true
-    value: ''
   - name: OutputFunction
     description: PowerShell's output function to use ("Out-String", "ConvertTo-Json",
       "ConvertTo-Csv", "ConvertTo-Html", "ConvertTo-Xml").

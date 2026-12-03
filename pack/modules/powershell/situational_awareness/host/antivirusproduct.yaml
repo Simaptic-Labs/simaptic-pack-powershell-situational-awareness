@@ -24,10 +24,6 @@ min_language_version: '2'
 comments:
   - http://blog.powershell.no/2011/06/12/use-windows-powershell-to-get-antivirus-product-information/
 options:
-  - name: Agent
-    description: Agent to run module on.
-    required: true
-    value: ''
   - name: ComputerName
     description: Computername to run the module on, defaults to localhost.
     required: false

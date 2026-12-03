@@ -22,10 +22,6 @@ min_language_version: '2'
 comments:
   - Based on code from Tim Ferrell.
 options:
-  - name: Agent
-    description: Agent to monitor from.
-    required: true
-    value: ''
   - name: TargetDomain
     description: Domain name or IPv4 address of target service.
     required: true

@@ -27,10 +27,6 @@ min_language_version: '4'
 comments:
   - https://github.com/djhohnstein/WireTap
 options:
-  - name: Agent
-    description: Agent to run on.
-    required: true
-    value: ''
   - name: record_mic
     description: Record audio from the attached microphone (line-in).
     required: false

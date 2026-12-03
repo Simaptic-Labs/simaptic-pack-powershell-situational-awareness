@@ -25,10 +25,6 @@ min_language_version: '4'
 comments:
   - https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS
 options:
-  - name: Agent
-    description: Agent to run on.
-    required: true
-    value: ''
   - name: +
     description: Full Scan. Default all checks (except CMD checks) are executed
     required: false

@@ -22,10 +22,6 @@ min_language_version: '2'
 comments:
   - https://github.com/Kevin-Robertson/Inveigh
 options:
-  - name: Agent
-    description: Agent to run module on.
-    required: true
-    value: ''
   - name: ConsoleOutput
     description: 'Enable/Disable real time console output. Options: Y (Full), Medium,
       Low (reduced output).'

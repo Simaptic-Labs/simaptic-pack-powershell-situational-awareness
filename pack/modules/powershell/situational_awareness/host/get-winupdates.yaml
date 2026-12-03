@@ -24,10 +24,6 @@ language: powershell
 min_language_version: '2'
 comments: []
 options:
-  - name: Agent
-    description: Agent to run the module on.
-    required: true
-    value: ''
   - name: ComputerName
     description: The ComputerName this agents user has admin access to that must
       be queried for updates

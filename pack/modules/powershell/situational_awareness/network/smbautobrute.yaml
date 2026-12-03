@@ -19,10 +19,6 @@ language: powershell
 min_language_version: '2'
 comments: []
 options:
-  - name: Agent
-    description: Agent to run smbautobrute from.
-    required: true
-    value: ''
   - name: UserList
     description: File of users to brute (on the target), one per line. If not specified,
       autobrute will query a list of users with badpwdcount < LockoutThreshold -

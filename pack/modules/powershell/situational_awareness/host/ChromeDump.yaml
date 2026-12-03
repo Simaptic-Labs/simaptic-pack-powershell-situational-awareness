@@ -19,10 +19,6 @@ min_language_version: '2'
 comments:
   - https://github.com/xorrior/RandomPS-Scripts/blob/master/Get-ChromeDump.ps1
 options:
-  - name: Agent
-    description: Agent to run the module on.
-    required: true
-    value: ''
   - name: OutFile
     description: File path to write the results to.
     required: false

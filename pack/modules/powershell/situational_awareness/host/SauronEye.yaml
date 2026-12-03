@@ -26,10 +26,6 @@ min_language_version: '4'
 comments:
   - https://github.com/vivami/SauronEye
 options:
-  - name: Agent
-    description: Agent to run on.
-    required: true
-    value: ''
   - name: 'filetypes '
     description: File extensions to search for (space-separated list)
     required: false

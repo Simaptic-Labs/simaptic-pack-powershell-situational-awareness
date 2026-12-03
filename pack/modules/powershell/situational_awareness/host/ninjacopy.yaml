@@ -25,10 +25,6 @@ comments:
   - https://github.com/mattifestation/PowerSploit/blob/master/Exfiltration/Invoke-NinjaCopy.ps1
   - https://clymb3r.wordpress.com/2013/06/13/using-powershell-to-copy-ntds-dit-registry-hives-bypass-sacls-dacls-file-locks/
 options:
-  - name: Agent
-    description: Agent to run module on.
-    required: true
-    value: ''
   - name: Path
     description: 'The full path of the file to copy (example: c:\windows\ntds\ntds.dit)'
     required: true

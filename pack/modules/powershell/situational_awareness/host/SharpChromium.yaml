@@ -23,10 +23,6 @@ min_language_version: '5'
 comments:
   - https://github.com/djhohnstein/SharpChromium
 options:
-  - name: Agent
-    description: Agent to run the module on.
-    required: true
-    value: ''
   - name: Type
     description: Type of browser data to extract (all, logins, history, or cookies).
     required: true

@@ -27,10 +27,6 @@ min_language_version: '4'
 comments:
   - https://github.com/shantanu561993/SharpLoginPrompt
 options:
-  - name: Agent
-    description: Agent to run on.
-    required: true
-    value: ''
   - name: Header
     description: Custom header text displayed above the credential prompt.
     required: false

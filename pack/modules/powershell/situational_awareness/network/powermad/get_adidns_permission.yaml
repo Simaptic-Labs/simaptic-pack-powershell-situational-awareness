@@ -41,10 +41,6 @@ min_language_version: '2'
 comments:
   - https://github.com/Kevin-Robertson/Powermad
 options:
-  - name: Agent
-    description: Agent to run module on.
-    required: true
-    value: ''
   - name: DistinguishedName
     description: Distinguished name for the ADIDNS zone. Do not include the node
       name.

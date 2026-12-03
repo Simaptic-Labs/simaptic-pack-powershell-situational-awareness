@@ -35,10 +35,6 @@ min_language_version: '2'
 comments:
   - https://raw.githubusercontent.com/nullbind/Powershellery/master/Stable-ish/Get-SPN/Get-SPN.psm1
 options:
-  - name: Agent
-    description: Agent to run module on.
-    required: true
-    value: ''
   - name: Type
     description: "'group', 'user', or 'service'"
     required: false

@@ -26,10 +26,6 @@ min_language_version: '2'
 comments:
   - https://www.fox-it.com/en/insights/blogs/blog/phishing-ask-and-ye-shall-receive/
 options:
-  - name: Agent
-    description: Agent to phish credentials from
-    required: true
-    value: ''
   - name: ToastTitle
     description: Title of toast notification box
     required: true

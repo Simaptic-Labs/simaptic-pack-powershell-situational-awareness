@@ -23,10 +23,6 @@ min_language_version: '2'
 comments:
   - http://shell.fishing/code/Invoke-Paranoia.ps1
 options:
-  - name: Agent
-    description: Agent to deploy Paranoia on.
-    required: true
-    value: ''
   - name: WatchProcesses
     description: Process names to watch out for. Default list is already appended.
     required: false

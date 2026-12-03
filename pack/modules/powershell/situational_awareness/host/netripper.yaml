@@ -25,10 +25,6 @@ min_language_version: '2'
 comments:
   - https://github.com/NytroRST/NetRipper/
 options:
-  - name: Agent
-    description: Agent to run module on.
-    required: true
-    value: ''
   - name: ProcessID
     description: Specific process ID to inject the NetRipper dll into.
     required: false

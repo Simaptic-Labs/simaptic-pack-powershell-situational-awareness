@@ -23,10 +23,6 @@ comments:
   - https://github.com/xorrior/RandomPS-Scripts/blob/master/Get-FoxDump.ps1
   - http://xakfor.net/threads/c-firefox-36-password-cookie-recovery.12192/
 options:
-  - name: Agent
-    description: Agent to run the module on.
-    required: true
-    value: ''
   - name: OutFile
     description: Path to Output File
     required: false

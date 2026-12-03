@@ -37,10 +37,6 @@ min_language_version: '2'
 comments:
   - https://github.com/adaptivethreat/KeeThief
 options:
-  - name: Agent
-    description: Agent to run the module on.
-    required: true
-    value: ''
   - name: Action
     description: "'ExportDatabase' (export opened databases to $ExportPath) or 'ExfilDataCopied'
       (export copied data to $ExportPath)."

@@ -33,10 +33,6 @@ comments:
   - http://blog.logrhythm.com/security/do-you-trust-your-computer/
   - https://enigma0x3.wordpress.com/2015/01/21/phishing-for-credentials-if-you-want-it-just-ask/
 options:
-  - name: Agent
-    description: Agent to run module on.
-    required: true
-    value: ''
   - name: MsgText
     description: Message text to display if not waiting for a process create.
     required: true

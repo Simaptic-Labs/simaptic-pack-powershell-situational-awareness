@@ -40,10 +40,6 @@ comments:
     using regular domain accounts, but on 2003/2008 member servers, the module might
     prove to be useful.
 options:
-  - name: Agent
-    description: Agent to run the module on.
-    required: true
-    value: ''
   - name: Loginacc
     description: Allows you to query the servers using credentials other than the
       credentials the agent is running as

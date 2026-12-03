@@ -21,10 +21,6 @@ output_parser: powershell_processes
 comments:
   - Replaces the in-agent ps alias removed in Empire 7.0.
 options:
-  - name: Agent
-    description: Agent to run module on.
-    required: true
-    value: ''
   - name: ProcessName
     description: Optional process name filter (wildcards allowed). Defaults to all.
     required: false
