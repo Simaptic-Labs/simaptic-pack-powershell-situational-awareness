@@ -7,6 +7,8 @@ option, major for a removed or renamed module or a removed option.
 
 ## [Unreleased]
 
+## [1.0.2]
+
 ### Fixed
 
 - `processes` module returns in ~1 s instead of 5+ minutes: non-elevated sessions now use `qprocess` for owner lookup (falls back to WMI `.GetOwner()` when unavailable), elevated sessions use `Get-Process -IncludeUserName`, and WoW64 detection uses the executable path instead of enumerating every loaded DLL.
