@@ -4,10 +4,11 @@ authors:
     handle: '@Cx01N'
     link: https://twitter.com/Cx01N_
 description: |
-  Enumerates running processes on the target via WMI and returns process name,
-  PID, architecture, owning user, and working set memory as JSON. Its output
+  Enumerates running processes on the target and returns process name, PID,
+  architecture, owning user, and working set memory as JSON. Uses
+  Get-Process -IncludeUserName when elevated; otherwise uses qprocess for
+  owner lookup (~1 s) with WMI GetOwner as a fallback (~5 min). Its output
   parser renders a table and keeps Starkiller's HostProcess view populated.
-  Replaces the legacy in-agent `shell ps` alias.
 software: ''
 tactics: [TA0007]
 techniques: [T1057]
@@ -29,43 +30,77 @@ script: |
   function Get-Processes {
       param([string]$ProcessName = '*')
       try {
-          $owners = @{};
-          Get-WmiObject win32_process -ErrorAction Stop | ForEach-Object {
-              try {
-                  $o = $_.getowner()
-                  if (-not $($o.User)) {
-                      $o = 'N/A'
-                  } else {
-                      $o = "$($o.Domain)\$($o.User)"
-                  }
-              } catch {
-                  $o = 'N/A'
-              }
-              $owners[$_.handle] = $o
-          }
           if (-not $ProcessName) { $ProcessName = '*' }
-          Get-Process $ProcessName -ErrorAction Stop | ForEach-Object {
-              $arch = 'x64';
-              if ([System.IntPtr]::Size -eq 4) {
-                  $arch = 'x86'
+          $is64 = [System.IntPtr]::Size -eq 8
+
+          $fast = $null
+          try { $fast = Get-Process $ProcessName -IncludeUserName -ErrorAction Stop } catch {}
+
+          if ($fast -and ($fast | Select-Object -First 1).PSObject.Properties['UserName']) {
+              $fast | ForEach-Object {
+                  $arch = 'x64'
+                  if (-not $is64) { $arch = 'x86' }
+                  elseif ($_.Path -and $_.Path -match '\\SysWOW64\\') { $arch = 'x86' }
+                  [pscustomobject]@{
+                      ProcessName = $_.ProcessName
+                      PID         = $_.Id
+                      Arch        = $arch
+                      UserName    = if ($_.UserName) { $_.UserName } else { 'N/A' }
+                      MemUsage    = "{0:N2} MB" -f ($_.WS/1MB)
+                  }
+              } | Sort-Object PID | ConvertTo-Json
+          }
+          else {
+              $owners = @{}
+              $useWmi = $true
+              try {
+                  $qp = qprocess * 2>&1
+                  foreach ($line in $qp) {
+                      $t = $line.ToString().Trim()
+                      if ($t -match '^\>?(\S+)\s+\S+\s+\d+\s+(\d+)\s+') {
+                          $owners[$Matches[2]] = $Matches[1]
+                      }
+                  }
+                  if ($owners.Count -gt 0) { $useWmi = $false }
+              } catch {}
+
+              $paths = @{}
+              Get-WmiObject Win32_Process -Property Handle,ExecutablePath -ErrorAction SilentlyContinue | ForEach-Object {
+                  $paths[$_.Handle] = $_.ExecutablePath
               }
-              else {
-                  foreach($module in $_.modules) {
-                      if([System.IO.Path]::GetFileName($module.FileName).ToLower() -eq "wow64.dll") {
-                          $arch = 'x86';
-                          break
+
+              if ($useWmi) {
+                  $owners = @{}
+                  Get-WmiObject Win32_Process -ErrorAction Stop | ForEach-Object {
+                      $o2 = 'N/A'
+                      try {
+                          $r = $_.GetOwner()
+                          if ($r.User) { $o2 = "$($r.Domain)\$($r.User)" }
+                      } catch {}
+                      $owners[$_.Handle] = $o2
+                      if (-not $paths.ContainsKey($_.Handle)) {
+                          $paths[$_.Handle] = $_.ExecutablePath
                       }
                   }
               }
-              $out = New-Object psobject;
-              $out | Add-Member Noteproperty 'ProcessName' $_.ProcessName;
-              $out | Add-Member Noteproperty 'PID' $_.ID;
-              $out | Add-Member Noteproperty 'Arch' $arch;
-              $out | Add-Member Noteproperty 'UserName' $owners[$_.id.tostring()];
-              $mem = "{0:N2} MB" -f $($_.WS/1MB);
-              $out | Add-Member Noteproperty 'MemUsage' $mem;
-              $out;
-          } | Sort-Object -Property PID | ConvertTo-Json
+
+              Get-Process $ProcessName -ErrorAction Stop | ForEach-Object {
+                  $arch = 'x64'
+                  $key = $_.Id.ToString()
+                  if (-not $is64) { $arch = 'x86' }
+                  elseif ($paths.ContainsKey($key)) {
+                      $p = $paths[$key]
+                      if ($p -and $p -match '\\SysWOW64\\') { $arch = 'x86' }
+                  }
+                  [pscustomobject]@{
+                      ProcessName = $_.ProcessName
+                      PID         = $_.Id
+                      Arch        = $arch
+                      UserName    = if ($owners.ContainsKey($key)) { $owners[$key] } else { 'N/A' }
+                      MemUsage    = "{0:N2} MB" -f ($_.WS/1MB)
+                  }
+              } | Sort-Object PID | ConvertTo-Json
+          }
       }
       catch {
           "[!] processes module failed: $_"

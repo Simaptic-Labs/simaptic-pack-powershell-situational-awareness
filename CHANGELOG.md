@@ -5,6 +5,12 @@ All notable changes to `empire-pack-powershell-situational-awareness` are docume
 [semver](https://semver.org): patch for a module fix, minor for a new module or
 option, major for a removed or renamed module or a removed option.
 
+## [Unreleased]
+
+### Fixed
+
+- `processes` module returns in ~1 s instead of 5+ minutes: non-elevated sessions now use `qprocess` for owner lookup (falls back to WMI `.GetOwner()` when unavailable), elevated sessions use `Get-Process -IncludeUserName`, and WoW64 detection uses the executable path instead of enumerating every loaded DLL.
+
 ## [1.0.1]
 
 ### Fixed
