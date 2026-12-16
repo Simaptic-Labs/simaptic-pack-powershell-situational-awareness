@@ -1,4 +1,4 @@
-# empire-pack-powershell-situational-awareness
+# simaptic-pack-powershell-situational-awareness
 
 PowerShell situational awareness modules
 
