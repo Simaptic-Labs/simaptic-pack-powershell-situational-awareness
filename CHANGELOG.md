@@ -5,6 +5,13 @@ All notable changes to `simaptic-pack-powershell-situational-awareness` are docu
 [semver](https://semver.org): patch for a module fix, minor for a new module or
 option, major for a removed or renamed module or a removed option.
 
+## [1.0.4]
+
+### Fixed
+
+- `Get-SQLQuery` returned no rows: the `End` block read a nonexistent `.Column1` property on the result `DataTable`, silently dropping every row. It now returns the `DataTable` itself.
+- `Get-SQLQuery` works with `DOMAIN\user` credentials: it impersonates the supplied user via `LogonUser` and connects with integrated auth, instead of passing the credentials in an SSPI connection string that ignored them.
+
 ## [1.0.3]
 
 ### Fixed

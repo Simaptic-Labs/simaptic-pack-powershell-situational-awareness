@@ -46,7 +46,7 @@ Function  Get-SQLConnectionObject {
         }
         if ($username -like "*\*") {
             $AuthenticationType = "Provided Windows Credentials"
-            $Connection.ConnectionString = "Server=$DacConn$Instance;Database=$Database;Integrated Security=SSPI;uid=$Username;pwd=$Password;Connection Timeout=$TimeOut"
+            $Connection.ConnectionString = "Server=$DacConn$Instance;Database=$Database;Integrated Security=SSPI;Connection Timeout=$TimeOut"
         }
         if (($username) -and ($username -notlike "*\*")) {
             $AuthenticationType = "Provided SQL Login"
@@ -88,26 +88,52 @@ Function Get-SQLQuery {
     Begin {
         $TblQueryResults = New-Object -TypeName System.Data.DataTable
     } Process {
-        if($DAC){$Connection = Get-SQLConnectionObject -Instance $Instance -Username $Username -Password $Password -TimeOut $TimeOut -DAC -Database $Database}
-        else{$Connection = Get-SQLConnectionObject -Instance $Instance -Username $Username -Password $Password -TimeOut $TimeOut -Database $Database}
-        $ConnectionString = $Connection.Connectionstring
-        $Instance = $ConnectionString.split(';')[0].split('=')[1]
-        if($Query) {
-            $Connection.Open()
-            "$Instance : Connection Success."
-            $Command = New-Object -TypeName System.Data.SqlClient.SqlCommand -ArgumentList ($Query, $Connection)
-            try {
-                $Results = $Command.ExecuteReader()
-                $TblQueryResults.Load($Results)
-            } catch {
-                # pass
+        $ImpCtx = $null
+        $ImpTok = [IntPtr]::Zero
+        try {
+            if ($Username -like "*\*") {
+                $Parts = $Username.Split('\')
+                Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+using System.Security.Principal;
+public class SqlImpersonatorQ {
+    [DllImport("advapi32.dll", SetLastError = true)]
+    public static extern bool LogonUser(string lpszUsername, string lpszDomain, string lpszPassword, int dwLogonType, int dwLogonProvider, out IntPtr phToken);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    public static extern bool CloseHandle(IntPtr hObject);
+}
+"@ -ErrorAction SilentlyContinue
+                $r = [SqlImpersonatorQ]::LogonUser($Parts[1], $Parts[0], $Password, 2, 0, [ref]$ImpTok)
+                if($r) {
+                    $ImpCtx = (New-Object Security.Principal.WindowsIdentity($ImpTok)).Impersonate()
+                }
             }
-            $Connection.Close()
-            $Connection.Dispose()
+            if($DAC){$Connection = Get-SQLConnectionObject -Instance $Instance -Username $Username -Password $Password -TimeOut $TimeOut -DAC -Database $Database}
+            else{$Connection = Get-SQLConnectionObject -Instance $Instance -Username $Username -Password $Password -TimeOut $TimeOut -Database $Database}
+            $ConnectionString = $Connection.Connectionstring
+            $Instance = $ConnectionString.split(';')[0].split('=')[1]
+            if($Query) {
+                $Connection.Open()
+                "$Instance : Connection Success."
+                $Command = New-Object -TypeName System.Data.SqlClient.SqlCommand -ArgumentList ($Query, $Connection)
+                try {
+                    $Results = $Command.ExecuteReader()
+                    $TblQueryResults.Load($Results)
+                } catch {
+                    # pass
+                }
+                $Connection.Close()
+                $Connection.Dispose()
+            }
+            else{'No query provided to Get-SQLQuery function.';Break}
         }
-        else{'No query provided to Get-SQLQuery function.';Break}
+        finally {
+            if($ImpCtx) { $ImpCtx.Undo() }
+            if($ImpTok -ne [IntPtr]::Zero) { [SqlImpersonatorQ]::CloseHandle($ImpTok) | Out-Null }
+        }
     } End {
         if($ReturnError){$ErrorMessage}
-        else{$TblQueryResults.Column1}
+        else{$TblQueryResults}
     }
 }
